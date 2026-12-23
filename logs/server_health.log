@@ -1,0 +1,658 @@
+
+==========================================
+       LINUX SERVER HEALTH MONITOR
+==========================================
+Date: Tue Dec 15 13:03:42 UTC 2026
+Hostname: DESKTOP-GR20U0O
+
+===== SYSTEM INFORMATION =====
+ Static hostname: DESKTOP-GR20U0O
+       Icon name: computer-container
+         Chassis: container ☐
+      Machine ID: 712f4f9db73c456d914596914d333a89
+         Boot ID: 49e23a64e96145b3835cfe1301fc82bb
+  Virtualization: wsl
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 6.18.58.1-microsoft-standard-WSL2
+    Architecture: x86-64
+Kernel: 6.18.58.1-microsoft-standard-WSL2
+Operating System:
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+
+===== SYSTEM UPTIME =====
+ 13:03:43 up  1:06,  1 user,  load average: 0.15, 0.06, 0.08
+
+===== MEMORY USAGE =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       521Mi       7.0Gi       4.1Mi       273Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+RAM Usage: 6%
+HEALTHY: RAM Usage is Normal.
+
+===== DISK USAGE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  954G   1% /
+rootfs          3.9G  3.4M  3.9G   1% /init
+none            3.9G     0  3.9G   0% /dev/shm
+none            3.9G  516K  3.9G   1% /run
+none            3.9G     0  3.9G   0% /run/lock
+none            3.9G   40K  3.9G   1% /run/user
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+drivers         227G   74G  154G  33% /usr/lib/wsl/drivers
+none            3.9G     0  3.9G   0% /usr/lib/wsl/lib
+none            3.9G  4.0K  3.9G   1% /mnt/wsl
+none            3.9G   80K  3.9G   1% /mnt/wslg/versions.txt
+none            3.9G   80K  3.9G   1% /mnt/wslg/doc
+none            3.9G     0  3.9G   0% /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2
+/dev/sdb         97M   97M     0 100% /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2
+tmpfs           3.9G     0  3.9G   0% /tmp
+C:\             227G   74G  154G  33% /mnt/c
+D:\             250G  158M  250G   1% /mnt/d
+tmpfs           784M   12K  784M   1% /run/user/1000
+Root Disk Usage: 1%
+HEALTHY: Disk Usage is Normal.
+
+===== CPU INFORMATION =====
+CPU Cores: 8
+1-Minute Load Average: 0.15
+HEALTHY: CPU Load is Normal.
+
+===== TOP 5 CPU PROCESSES =====
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+polkitd      889 44.4  0.1 380736  9204 ?        Ssl  13:03   0:00 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+root         888 20.0  0.1  17456  8220 ?        Ss   13:03   0:00 /usr/lib/systemd/systemd-hostnamed
+root         428  0.0  0.0   3896  1568 ?        S    12:35   0:01 /init
+root          88  0.0  0.1  35184 12368 ?        Ss   12:35   0:00 /usr/lib/systemd/systemd-udevd
+root           1  0.0  0.1  24252 15556 ?        Ss   12:35   0:00 /sbin/init
+
+===== SERVICE STATUS =====
+nginx: NOT INSTALLED
+ssh: NOT INSTALLED
+cron: RUNNING
+
+===== FAILED SYSTEM SERVICES =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+===== RECENT SYSTEM ERROR LOGS =====
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+
+===== NETWORK INFORMATION =====
+172.29.69.252 
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.29.69.252/20 fe80::215:5dff:fe13:6533/64 
+
+===== LARGEST DIRECTORIES IN /VAR =====
+18M	/var/log
+129M	/var/cache
+20K	/var/tmp
+
+==========================================
+             FINAL REPORT
+==========================================
+STATUS: HEALTHY
+No threshold or service warnings detected.
+
+Report saved at:
+/home/numaan/linux-server-monitoring/logs/server_health.log
+
+==========================================
+         HEALTH CHECK COMPLETE
+==========================================
+
+==========================================
+       LINUX SERVER HEALTH MONITOR
+==========================================
+Date: Tue Dec 15 13:04:35 UTC 2026
+Hostname: DESKTOP-GR20U0O
+
+===== SYSTEM INFORMATION =====
+ Static hostname: DESKTOP-GR20U0O
+       Icon name: computer-container
+         Chassis: container ☐
+      Machine ID: 712f4f9db73c456d914596914d333a89
+         Boot ID: 49e23a64e96145b3835cfe1301fc82bb
+  Virtualization: wsl
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 6.18.58.1-microsoft-standard-WSL2
+    Architecture: x86-64
+Kernel: 6.18.58.1-microsoft-standard-WSL2
+Operating System:
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+
+===== SYSTEM UPTIME =====
+ 13:04:35 up  1:07,  1 user,  load average: 0.06, 0.05, 0.07
+
+===== MEMORY USAGE =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       522Mi       7.0Gi       4.1Mi       275Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+RAM Usage: 6%
+HEALTHY: RAM Usage is Normal.
+
+===== DISK USAGE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  954G   1% /
+rootfs          3.9G  3.4M  3.9G   1% /init
+none            3.9G     0  3.9G   0% /dev/shm
+none            3.9G  516K  3.9G   1% /run
+none            3.9G     0  3.9G   0% /run/lock
+none            3.9G   40K  3.9G   1% /run/user
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+drivers         227G   74G  154G  33% /usr/lib/wsl/drivers
+none            3.9G     0  3.9G   0% /usr/lib/wsl/lib
+none            3.9G  4.0K  3.9G   1% /mnt/wsl
+none            3.9G   80K  3.9G   1% /mnt/wslg/versions.txt
+none            3.9G   80K  3.9G   1% /mnt/wslg/doc
+none            3.9G     0  3.9G   0% /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2
+/dev/sdb         97M   97M     0 100% /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2
+tmpfs           3.9G     0  3.9G   0% /tmp
+C:\             227G   74G  154G  33% /mnt/c
+D:\             250G  158M  250G   1% /mnt/d
+tmpfs           784M   12K  784M   1% /run/user/1000
+Root Disk Usage: 1%
+HEALTHY: Disk Usage is Normal.
+
+===== CPU INFORMATION =====
+CPU Cores: 8
+1-Minute Load Average: 0.06
+HEALTHY: CPU Load is Normal.
+
+===== TOP 5 CPU PROCESSES =====
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         956 22.2  0.1  17456  8232 ?        Ss   13:04   0:00 /usr/lib/systemd/systemd-hostnamed
+polkitd      889  0.0  0.1 380736  9204 ?        Ssl  13:03   0:00 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+root         428  0.0  0.0   3896  1568 ?        S    12:35   0:01 /init
+root          88  0.0  0.1  35184 12368 ?        Ss   12:35   0:00 /usr/lib/systemd/systemd-udevd
+root           1  0.0  0.1  24252 15556 ?        Ss   12:35   0:00 /sbin/init
+
+===== SERVICE STATUS =====
+nginx: NOT INSTALLED
+ssh: NOT INSTALLED
+cron: RUNNING
+
+===== FAILED SYSTEM SERVICES =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+===== RECENT SYSTEM ERROR LOGS =====
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+
+===== NETWORK INFORMATION =====
+172.29.69.252 
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.29.69.252/20 fe80::215:5dff:fe13:6533/64 
+
+===== LARGEST DIRECTORIES IN /VAR =====
+18M	/var/log
+129M	/var/cache
+20K	/var/tmp
+
+==========================================
+             FINAL REPORT
+==========================================
+STATUS: HEALTHY
+No threshold or service warnings detected.
+
+Report saved at:
+/home/numaan/linux-server-monitoring/logs/server_health.log
+
+==========================================
+         HEALTH CHECK COMPLETE
+==========================================
+
+==========================================
+       LINUX SERVER HEALTH MONITOR
+==========================================
+Date: Tue Dec 15 13:16:43 UTC 2026
+Hostname: DESKTOP-GR20U0O
+
+===== SYSTEM INFORMATION =====
+ Static hostname: DESKTOP-GR20U0O
+       Icon name: computer-container
+         Chassis: container ☐
+      Machine ID: 712f4f9db73c456d914596914d333a89
+         Boot ID: 49e23a64e96145b3835cfe1301fc82bb
+  Virtualization: wsl
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 6.18.58.1-microsoft-standard-WSL2
+    Architecture: x86-64
+Kernel: 6.18.58.1-microsoft-standard-WSL2
+Operating System:
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+
+===== SYSTEM UPTIME =====
+ 13:16:43 up  1:19,  1 user,  load average: 0.11, 0.07, 0.07
+
+===== MEMORY USAGE =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       537Mi       6.8Gi       4.1Mi       435Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+RAM Usage: 6%
+HEALTHY: RAM Usage is Normal.
+
+===== DISK USAGE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  954G   1% /
+rootfs          3.9G  3.4M  3.9G   1% /init
+none            3.9G     0  3.9G   0% /dev/shm
+none            3.9G  528K  3.9G   1% /run
+none            3.9G     0  3.9G   0% /run/lock
+none            3.9G   40K  3.9G   1% /run/user
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+drivers         227G   74G  153G  33% /usr/lib/wsl/drivers
+none            3.9G     0  3.9G   0% /usr/lib/wsl/lib
+none            3.9G  4.0K  3.9G   1% /mnt/wsl
+none            3.9G   80K  3.9G   1% /mnt/wslg/versions.txt
+none            3.9G   80K  3.9G   1% /mnt/wslg/doc
+none            3.9G     0  3.9G   0% /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2
+/dev/sdb         97M   97M     0 100% /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2
+tmpfs           3.9G     0  3.9G   0% /tmp
+C:\             227G   74G  153G  33% /mnt/c
+D:\             250G  158M  250G   1% /mnt/d
+tmpfs           784M   12K  784M   1% /run/user/1000
+Root Disk Usage: 1%
+HEALTHY: Disk Usage is Normal.
+
+===== CPU INFORMATION =====
+CPU Cores: 8
+1-Minute Load Average: 0.11
+HEALTHY: CPU Load is Normal.
+
+===== TOP 5 CPU PROCESSES =====
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root        1455 33.3  0.1  17456  8252 ?        Ss   13:16   0:00 /usr/lib/systemd/systemd-hostnamed
+root           1  0.0  0.1  24604 15968 ?        Ss   12:35   0:00 /sbin/init
+root          88  0.0  0.1  35184 12368 ?        Ss   12:35   0:00 /usr/lib/systemd/systemd-udevd
+numaan      1371  0.0  0.0   6240  5680 pts/0    Ss   13:11   0:00 -bash
+polkitd      889  0.0  0.1 380736  9212 ?        Ssl  13:03   0:00 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+
+===== SERVICE STATUS =====
+nginx: RUNNING
+ssh: NOT INSTALLED
+cron: RUNNING
+
+===== FAILED SYSTEM SERVICES =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+===== RECENT SYSTEM ERROR LOGS =====
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+
+===== NETWORK INFORMATION =====
+172.29.69.252 
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.29.69.252/20 fe80::215:5dff:fe13:6533/64 
+
+===== LARGEST DIRECTORIES IN /VAR =====
+18M	/var/log
+129M	/var/cache
+24K	/var/tmp
+
+==========================================
+             FINAL REPORT
+==========================================
+STATUS: HEALTHY
+No threshold or service warnings detected.
+
+Report saved at:
+/home/numaan/linux-server-monitoring/logs/server_health.log
+
+==========================================
+         HEALTH CHECK COMPLETE
+==========================================
+
+==========================================
+       LINUX SERVER HEALTH MONITOR
+==========================================
+Date: Tue Dec 15 13:17:26 UTC 2026
+Hostname: DESKTOP-GR20U0O
+
+===== SYSTEM INFORMATION =====
+ Static hostname: DESKTOP-GR20U0O
+       Icon name: computer-container
+         Chassis: container ☐
+      Machine ID: 712f4f9db73c456d914596914d333a89
+         Boot ID: 49e23a64e96145b3835cfe1301fc82bb
+  Virtualization: wsl
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 6.18.58.1-microsoft-standard-WSL2
+    Architecture: x86-64
+Kernel: 6.18.58.1-microsoft-standard-WSL2
+Operating System:
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+
+===== SYSTEM UPTIME =====
+ 13:17:26 up  1:20,  1 user,  load average: 0.05, 0.06, 0.06
+
+===== MEMORY USAGE =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       534Mi       6.8Gi       4.1Mi       435Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+RAM Usage: 6%
+HEALTHY: RAM Usage is Normal.
+
+===== DISK USAGE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  954G   1% /
+rootfs          3.9G  3.4M  3.9G   1% /init
+none            3.9G     0  3.9G   0% /dev/shm
+none            3.9G  528K  3.9G   1% /run
+none            3.9G     0  3.9G   0% /run/lock
+none            3.9G   40K  3.9G   1% /run/user
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+drivers         227G   74G  153G  33% /usr/lib/wsl/drivers
+none            3.9G     0  3.9G   0% /usr/lib/wsl/lib
+none            3.9G  4.0K  3.9G   1% /mnt/wsl
+none            3.9G   80K  3.9G   1% /mnt/wslg/versions.txt
+none            3.9G   80K  3.9G   1% /mnt/wslg/doc
+none            3.9G     0  3.9G   0% /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2
+/dev/sdb         97M   97M     0 100% /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2
+tmpfs           3.9G     0  3.9G   0% /tmp
+C:\             227G   74G  153G  33% /mnt/c
+D:\             250G  158M  250G   1% /mnt/d
+tmpfs           784M   12K  784M   1% /run/user/1000
+Root Disk Usage: 1%
+HEALTHY: Disk Usage is Normal.
+
+===== CPU INFORMATION =====
+CPU Cores: 8
+1-Minute Load Average: 0.05
+HEALTHY: CPU Load is Normal.
+
+===== TOP 5 CPU PROCESSES =====
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root        1517 25.0  0.1  17456  8240 ?        Ss   13:17   0:00 /usr/lib/systemd/systemd-hostnamed
+root           1  0.0  0.1  24604 15968 ?        Ss   12:35   0:00 /sbin/init
+root          88  0.0  0.1  35184 12368 ?        Ss   12:35   0:00 /usr/lib/systemd/systemd-udevd
+numaan      1371  0.0  0.0   6240  5680 pts/0    Ss   13:11   0:00 -bash
+polkitd      889  0.0  0.1 380736  9212 ?        Ssl  13:03   0:00 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+
+===== SERVICE STATUS =====
+nginx: RUNNING
+ssh: NOT INSTALLED
+cron: RUNNING
+
+===== FAILED SYSTEM SERVICES =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+===== RECENT SYSTEM ERROR LOGS =====
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+
+===== NETWORK INFORMATION =====
+172.29.69.252 
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.29.69.252/20 fe80::215:5dff:fe13:6533/64 
+
+===== LARGEST DIRECTORIES IN /VAR =====
+18M	/var/log
+129M	/var/cache
+24K	/var/tmp
+
+==========================================
+             FINAL REPORT
+==========================================
+STATUS: HEALTHY
+No threshold or service warnings detected.
+
+Report saved at:
+/home/numaan/linux-server-monitoring/logs/server_health.log
+
+==========================================
+         HEALTH CHECK COMPLETE
+==========================================
+
+==========================================
+       LINUX SERVER HEALTH MONITOR
+==========================================
+Date: Tue Dec 15 13:19:28 UTC 2026
+Hostname: DESKTOP-GR20U0O
+
+===== SYSTEM INFORMATION =====
+ Static hostname: DESKTOP-GR20U0O
+       Icon name: computer-container
+         Chassis: container ☐
+      Machine ID: 712f4f9db73c456d914596914d333a89
+         Boot ID: 49e23a64e96145b3835cfe1301fc82bb
+  Virtualization: wsl
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 6.18.58.1-microsoft-standard-WSL2
+    Architecture: x86-64
+Kernel: 6.18.58.1-microsoft-standard-WSL2
+Operating System:
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+
+===== SYSTEM UPTIME =====
+ 13:19:29 up  1:22,  1 user,  load average: 0.02, 0.05, 0.06
+
+===== MEMORY USAGE =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       551Mi       6.8Gi       4.1Mi       466Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+RAM Usage: 7%
+HEALTHY: RAM Usage is Normal.
+
+===== DISK USAGE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  954G   1% /
+rootfs          3.9G  3.4M  3.9G   1% /init
+none            3.9G     0  3.9G   0% /dev/shm
+none            3.9G  540K  3.9G   1% /run
+none            3.9G     0  3.9G   0% /run/lock
+none            3.9G   40K  3.9G   1% /run/user
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+drivers         227G   75G  153G  33% /usr/lib/wsl/drivers
+none            3.9G     0  3.9G   0% /usr/lib/wsl/lib
+none            3.9G  4.0K  3.9G   1% /mnt/wsl
+none            3.9G   80K  3.9G   1% /mnt/wslg/versions.txt
+none            3.9G   80K  3.9G   1% /mnt/wslg/doc
+none            3.9G     0  3.9G   0% /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2
+/dev/sdb         97M   97M     0 100% /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2
+tmpfs           3.9G     0  3.9G   0% /tmp
+C:\             227G   75G  153G  33% /mnt/c
+D:\             250G  158M  250G   1% /mnt/d
+tmpfs           784M   12K  784M   1% /run/user/1000
+Root Disk Usage: 1%
+HEALTHY: Disk Usage is Normal.
+
+===== CPU INFORMATION =====
+CPU Cores: 8
+1-Minute Load Average: 0.02
+HEALTHY: CPU Load is Normal.
+
+===== TOP 5 CPU PROCESSES =====
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root        2161 28.5  0.1  17456  8248 ?        Ss   13:19   0:00 /usr/lib/systemd/systemd-hostnamed
+root           1  0.0  0.2  24736 16072 ?        Ss   12:35   0:01 /sbin/init
+root        1962  0.0  0.2 340184 22560 ?        Ssl  13:18   0:00 /usr/libexec/packagekitd
+root          88  0.0  0.1  35184 12368 ?        Ss   12:35   0:00 /usr/lib/systemd/systemd-udevd
+numaan      1371  0.0  0.0   6240  5680 pts/0    Ss   13:11   0:00 -bash
+
+===== SERVICE STATUS =====
+nginx: RUNNING
+ssh: RUNNING
+cron: RUNNING
+
+===== FAILED SYSTEM SERVICES =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+===== RECENT SYSTEM ERROR LOGS =====
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+
+===== NETWORK INFORMATION =====
+172.29.69.252 
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.29.69.252/20 fe80::215:5dff:fe13:6533/64 
+
+===== LARGEST DIRECTORIES IN /VAR =====
+18M	/var/log
+129M	/var/cache
+20K	/var/tmp
+
+==========================================
+             FINAL REPORT
+==========================================
+STATUS: HEALTHY
+No threshold or service warnings detected.
+
+Report saved at:
+/home/numaan/linux-server-monitoring/logs/server_health.log
+
+==========================================
+         HEALTH CHECK COMPLETE
+==========================================
+
+==========================================
+       LINUX SERVER HEALTH MONITOR
+==========================================
+Date: Tue Dec 15 13:43:12 UTC 2026
+Hostname: DESKTOP-GR20U0O
+
+===== SYSTEM INFORMATION =====
+ Static hostname: DESKTOP-GR20U0O
+       Icon name: computer-container
+         Chassis: container ☐
+      Machine ID: 712f4f9db73c456d914596914d333a89
+         Boot ID: 49e23a64e96145b3835cfe1301fc82bb
+  Virtualization: wsl
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 6.18.58.1-microsoft-standard-WSL2
+    Architecture: x86-64
+Kernel: 6.18.58.1-microsoft-standard-WSL2
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+
+===== SYSTEM UPTIME =====
+ 13:43:12 up  1:46,  1 user,  load average: 0.00, 0.01, 0.00
+
+===== MEMORY USAGE =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       532Mi       7.1Gi       4.1Mi       210Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+RAM Usage: 6%
+HEALTHY: RAM Usage is Normal.
+
+===== DISK USAGE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  954G   1% /
+Disk Usage: 1%
+HEALTHY: Disk Usage is Normal.
+
+===== CPU INFORMATION =====
+CPU Cores: 8
+CPU Load: 0.00
+HEALTHY: CPU Load is Normal.
+
+===== TOP 5 CPU PROCESSES =====
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root        2283 16.6  0.1  17456  8228 ?        Ss   13:43   0:00 /usr/lib/systemd/systemd-hostnamed
+numaan      2275  5.0  0.0   4948  3828 pts/0    S+   13:43   0:00 /bin/bash ./scripts/server_health.sh
+root           1  0.0  0.2  24736 16080 ?        Ss   12:35   0:01 /sbin/init
+root          88  0.0  0.1  35184 12368 ?        Ss   12:35   0:00 /usr/lib/systemd/systemd-udevd
+root        2244  0.0  0.1 1792300 15480 ?       Ssl  13:37   0:00 /usr/libexec/wsl-pro-service
+
+===== SERVICE STATUS =====
+nginx: RUNNING
+ssh: RUNNING
+cron: RUNNING
+
+===== FAILED SYSTEM SERVICES =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+===== RECENT SYSTEM ERROR LOGS =====
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 15 12:35:26 DESKTOP-GR20U0O kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+
+===== NETWORK INFORMATION =====
+172.29.69.252 
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.29.69.252/20 fe80::215:5dff:fe13:6533/64 
+
+===== DIRECTORY DISK USAGE =====
+18M	/var/log
+129M	/var/cache
+24K	/var/tmp
+
+==========================================
+             FINAL REPORT
+==========================================
+STATUS: HEALTHY
+No threshold or service warnings detected.
+
+Report saved at:
+/home/numaan/linux-server-monitoring/logs/server_health.log
+
+==========================================
+         HEALTH CHECK COMPLETE
+==========================================
