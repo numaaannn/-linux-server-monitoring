@@ -1,16 +1,40 @@
-# React + Vite
+# Linux Server Monitoring
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React dashboard backed by a small Flask API. The API reads metrics and service state from the Linux host where Flask runs, and serves the latest lines from `../logs/server_health.log`.
 
-Currently, two official plugins are available:
+## Run locally on Windows with WSL
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install Node.js, Python, and WSL with an Ubuntu distribution. Install `nginx`, `openssh-server`, and `cron` in Ubuntu if you want those service checks to report a state.
+2. In this directory, install dependencies and start the API:
 
-## React Compiler
+   ```powershell
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   python app.py
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. In a second terminal, start the dashboard:
 
-## Expanding the ESLint configuration
+   ```powershell
+   npm install
+   npm run dev
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the URL printed by Vite. Vite proxies `/api` to Flask on `127.0.0.1:5000`. On Linux, run the Flask commands with `python3 -m venv .venv` and `source .venv/bin/activate` instead.
+
+Run the one-shot health report from the repository root with `bash scripts/server_health.sh`. It appends output to `logs/server_health.log`.
+
+## Deploying the dashboard
+
+The Vercel build hosts the static React dashboard; it does not run the Linux monitoring API. Deploy `app.py` on a Linux machine or service that can read the server metrics, then set `VITE_API_BASE_URL` in the Vercel project to that API's HTTPS origin (for example, `https://monitor-api.example.com`, without a trailing slash). Set `CORS_ORIGINS` on the API to the exact dashboard origin, such as `https://linux-server-monitoring.vercel.app`. Redeploy the dashboard after setting its variable.
+
+Do not expose the API publicly without putting it behind an authentication or network access control layer. The API reports host details and log contents.
+
+## API
+
+- `GET /api/ready` — API process readiness.
+- `GET /api/health` — hostname, OS, kernel, uptime, CPU load and cores, RAM, disk, and Nginx/SSH/Cron state. Unavailable metrics are returned as `null`; unavailable services are labelled `unavailable`.
+- `GET /api/logs?limit=40` — latest log lines. `limit` accepts integers from 1 to 200.
+
+For local development, `VITE_API_BASE_URL` can be left unset. Set `CORS_ORIGINS` to a comma-separated list of allowed browser origins when the API is accessed cross-origin. It defaults to `*` for local development.

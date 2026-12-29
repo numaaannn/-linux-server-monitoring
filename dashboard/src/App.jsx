@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+
 function App() {
   const [health, setHealth] = useState(null)
   const [error, setError] = useState(null)
@@ -13,7 +15,7 @@ function App() {
 
     const fetchHealth = async () => {
       try {
-        const response = await fetch('/api/health', {
+        const response = await fetch(`${API_BASE_URL}/api/health`, {
           signal: controller.signal,
           headers: { Accept: 'application/json' },
         })
@@ -39,7 +41,7 @@ function App() {
 
     const fetchLogs = async () => {
       try {
-        const response = await fetch('/api/logs?limit=40', {
+        const response = await fetch(`${API_BASE_URL}/api/logs?limit=40`, {
           signal: controller.signal,
           headers: { Accept: 'application/json' },
         })
@@ -111,7 +113,7 @@ function App() {
         <div className="sidebar-footer">
           <div className={`status-dot ${isHealthy ? 'online' : ''}`}></div>
           <span>Linux Server</span>
-          <small>WSL Ubuntu</small>
+          <small>{health?.os ?? 'Linux host'}</small>
         </div>
       </aside>
 
@@ -225,11 +227,7 @@ function App() {
                   <strong>{service.name}</strong>
                 </div>
                 <span
-                  className={
-                    serviceStatus(service.key) === 'active'
-                      ? 'running'
-                      : 'checking'
-                  }
+                  className={`service-status ${serviceStatus(service.key) === 'active' ? 'running' : ''}`}
                 >
                   {serviceStatus(service.key)}
                 </span>

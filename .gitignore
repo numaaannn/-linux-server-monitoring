@@ -1,0 +1,11 @@
+# Local environment and generated files
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+**/node_modules/
+**/dist/
+*.local
+
+# Machine-specific monitoring data
+logs/*.log

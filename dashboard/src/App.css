@@ -333,10 +333,11 @@
   font-weight: 600;
 }
 
-.running,
-.checking {
+.service-status {
   padding: 4px 8px;
   border-radius: 999px;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
   font-size: 11px;
   text-transform: capitalize;
 }

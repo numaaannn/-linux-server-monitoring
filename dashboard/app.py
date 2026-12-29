@@ -7,97 +7,107 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 app = Flask(__name__)
-CORS(app)
 
-LOG_FILE = Path(__file__).resolve().parent.parent / 'logs' / 'server_health.log'
+origins = [origin.strip() for origin in os.getenv("CORS_ORIGINS", "*").split(",") if origin.strip()]
+CORS(app, resources={r"/api/*": {"origins": origins}})
+
+LOG_FILE = Path(__file__).resolve().parent.parent / "logs" / "server_health.log"
+COMMAND_TIMEOUT = 4
 
 
 def get_command_output(command):
+    """Run a fixed, read-only Linux command and return None when unavailable."""
+    if os.name == "nt":
+        argv = ["wsl.exe", "-e", "bash", "-lc", command]
+    else:
+        argv = ["bash", "-lc", command]
+
     try:
-        if os.name == 'nt':
-            result = subprocess.check_output(
-                ['wsl.exe', '-e', 'bash', '-lc', command],
-                text=True,
-            )
-        else:
-            result = subprocess.check_output(
-                ['bash', '-lc', command],
-                text=True,
-            )
-        return result.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return "Unavailable"
+        result = subprocess.run(
+            argv,
+            # Some useful status commands (for example, `systemctl is-active`)
+            # return a nonzero code when the service is inactive, while still
+            # writing the state to stdout.
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=COMMAND_TIMEOUT,
+        )
+        value = result.stdout.strip()
+        return value or None
+    except (OSError, subprocess.SubprocessError):
+        app.logger.debug("Linux command unavailable: %s", command)
+        return None
 
 
-@app.route('/api/health')
+def number_or_none(value, cast=float):
+    try:
+        return cast(value) if value is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+@app.get("/api/health")
 def health():
-
     memory = get_command_output("free | awk '/Mem:/ {print $3, $2}'")
-    used, total = map(int, memory.split())
+    ram_usage = None
+    if memory:
+        fields = memory.split()
+        if len(fields) == 2:
+            used, total = (number_or_none(field, int) for field in fields)
+            if used is not None and total:
+                ram_usage = round(used / total * 100, 2)
 
-    ram_usage = round((used / total) * 100, 2)
-
-    disk = get_command_output(
-        "df -P / | awk 'NR==2 {print $5}'"
-    )
-    disk_usage = int(disk.replace("%", ""))
-
-    cpu_load = get_command_output(
-        "awk '{print $1}' /proc/loadavg"
-    )
-
-    cpu_cores = get_command_output("nproc")
+    disk = get_command_output("df -P / | awk 'NR==2 {print $5}'")
+    disk_usage = number_or_none(disk.rstrip("%") if disk else None, int)
+    cpu_load = number_or_none(get_command_output("awk '{print $1}' /proc/loadavg"))
+    cpu_cores = number_or_none(get_command_output("nproc"), int)
+    os_name = get_command_output(". /etc/os-release 2>/dev/null; printf '%s' \"${PRETTY_NAME:-Linux}\"")
 
     data = {
         "hostname": get_command_output("hostname"),
-        "os": "Ubuntu",
+        "os": os_name or "Linux",
         "kernel": get_command_output("uname -r"),
         "uptime": get_command_output("uptime -p"),
         "cpu_load": cpu_load,
-        "cpu_cores": int(cpu_cores),
+        "cpu_cores": cpu_cores,
         "ram_usage": ram_usage,
         "disk_usage": disk_usage,
         "services": {
-            "nginx": get_command_output(
-                "systemctl is-active nginx"
-            ),
-            "ssh": get_command_output(
-                "systemctl is-active ssh"
-            ),
-            "cron": get_command_output(
-                "systemctl is-active cron"
-            )
-        }
+            service: get_command_output(f"systemctl is-active {service}") or "unavailable"
+            for service in ("nginx", "ssh", "cron")
+        },
     }
-
     return jsonify(data)
 
 
-@app.route('/api/logs')
+@app.get("/api/logs")
 def logs():
     try:
-        limit = int(request.args.get('limit', 40))
+        limit = int(request.args.get("limit", 40))
     except ValueError:
-        return jsonify({'error': 'limit must be an integer'}), 400
+        return jsonify({"error": "limit must be an integer"}), 400
 
     if not 1 <= limit <= 200:
-        return jsonify({'error': 'limit must be between 1 and 200'}), 400
-
+        return jsonify({"error": "limit must be between 1 and 200"}), 400
     if not LOG_FILE.is_file():
-        return jsonify({'error': 'Monitoring log is not available'}), 404
+        return jsonify({"logs": [], "count": 0})
 
     try:
-        with LOG_FILE.open(encoding='utf-8', errors='replace') as log_file:
+        with LOG_FILE.open(encoding="utf-8", errors="replace") as log_file:
             lines = list(deque(log_file, maxlen=limit))
-    except OSError as error:
-        app.logger.exception('Unable to read monitoring log')
-        return jsonify({'error': f'Unable to read monitoring log: {error}'}), 500
+    except OSError:
+        app.logger.exception("Unable to read monitoring log")
+        return jsonify({"error": "Unable to read monitoring log"}), 500
 
-    return jsonify({
-        'logs': [line.rstrip('\r\n') for line in lines],
-        'count': len(lines),
-    })
+    result = [line.rstrip("\r\n") for line in lines]
+    return jsonify({"logs": result, "count": len(result)})
 
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+@app.get("/api/ready")
+def ready():
+    return jsonify({"status": "ok"})
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=False)
